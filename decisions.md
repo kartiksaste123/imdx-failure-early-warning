@@ -103,11 +103,23 @@ AI assistance covered the PDF read, data audit, model and policy implementation,
 | 5. Cost threshold and OOD review | Done | Q3–Q4; `src/imdx/config.py`, `src/imdx/ood.py` |
 | 6. Unlabeled drift and validation weeks | Done | Q5; `drift_report.py`, `artifacts/drift_report.json`, `make drift` |
 | 7. Top three real contributions | Done | `src/imdx/explain.py`; exact TreeSHAP with separate review triggers |
-| 8. Single/batch API, HTTP 422, 1,000 rows under 2 seconds, public URL | Local complete; public URL pending | `src/imdx/api.py`, `tests/test_api.py`, `render.yaml`; local batch took **0.124 s** |
+| 8. Single/batch API, HTTP 422, 1,000 rows under 2 seconds, public URL | Verified live | `src/imdx/api.py`, `tests/test_api.py`, `render.yaml`; [public API](https://imdx-failure-early-warning-ioml.onrender.com) returned 1,000 predictions in **0.453 s** |
 | 9. Hidden future CSV contract | Local stand-in tested | `make predict INPUT=... OUTPUT=...`; July-dated rows including unseen values. Hidden test not available. |
 | Python, fixed seeds, reproducible clean setup and retraining | Done locally | `requirements.txt`; seed 42; `make run` |
 | Docker, environment example and Makefile | Included | `Dockerfile`, `.env.example`, `Makefile` |
 | Decisions, results, plot, requirements, stand-ins and AI log | Included | This file and `artifacts/` |
+
+## Live API verification
+
+Render Starter deployed GitHub `main` at `5d6599c` to [the public API](https://imdx-failure-early-warning-ioml.onrender.com). The following checks were run over HTTPS on 17 December 2026:
+
+| Check | Live result |
+|---|---|
+| `GET /health` | HTTP 200; `status: "ok"`, `model_version: "1.0.0"` |
+| `POST /predict`, valid job | HTTP 200; `alert`, `p_fail ≈ 0.25109`, three model contributions |
+| `POST /predict`, unseen tenant | HTTP 200; `review`, three model contributions plus the `tenant_id` OOD trigger |
+| `POST /predict`, invalid hour (24) | HTTP 422; validation error on `hour_of_day` |
+| `POST /predict/batch`, first 1,000 real rows from `data/train.csv` | HTTP 200; 1,000 predictions in **0.453 s** |
 
 ## Stand-ins and assumptions
 
@@ -115,7 +127,7 @@ AI assistance covered the PDF read, data audit, model and policy implementation,
 |---|---|
 | Future traffic | June holdout and a local July-dated input slice stand in for the hidden file; hidden outcomes and post-June drift are not known. |
 | New tenants | Hold out 12 supplied tenants; the API test injects an unseen tenant, and the CLI stand-in injects an unseen tenant and protocol. None estimates real onboarding volume. |
-| Public latency and deployment | 1,000-row timing is from local HTTP tests (including serialization), not Render traffic. A public URL, infrastructure capacity and a fresh remote clone were not verified. |
+| Public latency and deployment | The public Render Starter deployment was verified. The 0.453 s measurement is one end-to-end HTTPS request after earlier endpoint checks on the same client, not a cold-start, concurrency, or sustained-capacity result. The rows are supplied training data replayed as job-start inputs, not production traffic. |
 | Timing and input semantics | Naive timestamps are UTC, consistent with the dictionary; hour and weekday are supplied features. PSI and TVD thresholds are practical reporting defaults, not proof of harmful drift. |
 | Human review | A fixed cost of 4 is assumed with no operator-capacity model. Do not conflate review policy with model confidence or claim an intervention effect. |
 | Submission | The Google Form has not been submitted. |

@@ -28,7 +28,11 @@ docker run --rm -p 8000:8000 imdx-early-warning
 curl http://localhost:8000/health
 ```
 
-The image uses the checked-in bundle when available and trains during the build if it is absent. [render.yaml](render.yaml) configures a Render Docker service with `/health` as the health check. **A public Render URL has not been provisioned or verified.**
+The image uses the checked-in bundle when available and trains during the build if it is absent. [render.yaml](render.yaml) configures a Render Docker service with `/health` as the health check.
+
+**Live API:** [imdx-failure-early-warning-ioml.onrender.com](https://imdx-failure-early-warning-ioml.onrender.com) · [OpenAPI docs](https://imdx-failure-early-warning-ioml.onrender.com/docs)
+
+Live verification on Render Starter: health and valid prediction returned HTTP 200, an unseen tenant returned `review`, and an invalid hour returned HTTP 422. The batch endpoint returned **1,000 predictions in 0.453 seconds** over public HTTPS (one measured request).
 
 ## API
 
