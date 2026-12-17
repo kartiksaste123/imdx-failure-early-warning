@@ -1,0 +1,606 @@
+{
+  "reference": {
+    "rows": 33257,
+    "start": "2026-01-01T00:01:00+00:00",
+    "end": "2026-05-31T23:43:00+00:00"
+  },
+  "overall": {
+    "rows": 6743,
+    "numeric": {
+      "size_mb": {
+        "psi": 0.0026461414813913,
+        "ks_statistic": 0.013753788924672508,
+        "ks_p_value": 0.23724970907570442,
+        "level": "none",
+        "flagged": false
+      },
+      "hour_of_day": {
+        "psi": 0.0018524890730250742,
+        "ks_statistic": 0.0127612847390568,
+        "ks_p_value": 0.31812468871270916,
+        "level": "none",
+        "flagged": false
+      },
+      "day_of_week": {
+        "psi": 0.00925467100292281,
+        "ks_statistic": 0.042523411535447475,
+        "ks_p_value": 3.024377532374687e-09,
+        "level": "none",
+        "flagged": false
+      },
+      "concurrent_jobs": {
+        "psi": 0.0009427884552389552,
+        "ks_statistic": 0.005300279416521114,
+        "ks_p_value": 0.997287708627249,
+        "level": "none",
+        "flagged": false
+      },
+      "queue_depth": {
+        "psi": 0.003227006900722648,
+        "ks_statistic": 0.013885778857727737,
+        "ks_p_value": 0.2277650606512972,
+        "level": "none",
+        "flagged": false
+      },
+      "dest_latency_ms": {
+        "psi": 0.001407117144246719,
+        "ks_statistic": 0.012089451119201178,
+        "ks_p_value": 0.3826013169534711,
+        "level": "none",
+        "flagged": false
+      },
+      "chunk_size_mb": {
+        "psi": 0.00046279717549175175,
+        "ks_statistic": 0.005745582119818349,
+        "ks_p_value": 0.9921038027023941,
+        "level": "none",
+        "flagged": false
+      },
+      "quota_warning": {
+        "psi": 0.0,
+        "ks_statistic": 0.008021089635915857,
+        "ks_p_value": 0.8605909376238527,
+        "level": "none",
+        "flagged": false
+      }
+    },
+    "categorical": {
+      "file_type": {
+        "tvd": 0.016812754507540495,
+        "unseen_categories": {},
+        "unseen_category_count": 0,
+        "unseen_rows": 0,
+        "flagged": false
+      },
+      "protocol": {
+        "tvd": 0.01112620866339753,
+        "unseen_categories": {},
+        "unseen_category_count": 0,
+        "unseen_rows": 0,
+        "flagged": false
+      },
+      "source": {
+        "tvd": 0.010107452755227092,
+        "unseen_categories": {},
+        "unseen_category_count": 0,
+        "unseen_rows": 0,
+        "flagged": false
+      },
+      "region": {
+        "tvd": 0.016128194131073567,
+        "unseen_categories": {},
+        "unseen_category_count": 0,
+        "unseen_rows": 0,
+        "flagged": false
+      },
+      "tenant_id": {
+        "tvd": 0.032943120303109405,
+        "unseen_categories": {},
+        "unseen_category_count": 0,
+        "unseen_rows": 0,
+        "flagged": false
+      }
+    },
+    "flagged_features": []
+  },
+  "weeks": {
+    "2026-06-01": {
+      "rows": 1556,
+      "numeric": {
+        "size_mb": {
+          "psi": 0.008378184831455101,
+          "ks_statistic": 0.020427556739895825,
+          "ks_p_value": 0.5576457608398698,
+          "level": "none",
+          "flagged": false
+        },
+        "hour_of_day": {
+          "psi": 0.0019254794531811516,
+          "ks_statistic": 0.01687807882106579,
+          "ks_p_value": 0.7844022759024774,
+          "level": "none",
+          "flagged": false
+        },
+        "day_of_week": {
+          "psi": 0.0005420803423084727,
+          "ks_statistic": 0.004522754279536634,
+          "ks_p_value": 0.9999999999999998,
+          "level": "none",
+          "flagged": false
+        },
+        "concurrent_jobs": {
+          "psi": 0.008062043228258356,
+          "ks_statistic": 0.02483962052019431,
+          "ks_p_value": 0.31316761365604195,
+          "level": "none",
+          "flagged": false
+        },
+        "queue_depth": {
+          "psi": 0.002001222867058549,
+          "ks_statistic": 0.01678570790864292,
+          "ks_p_value": 0.7899544538116928,
+          "level": "none",
+          "flagged": false
+        },
+        "dest_latency_ms": {
+          "psi": 0.010761096842696341,
+          "ks_statistic": 0.023620614343092483,
+          "ks_p_value": 0.3725675921592899,
+          "level": "none",
+          "flagged": false
+        },
+        "chunk_size_mb": {
+          "psi": 0.0007405485218407489,
+          "ks_statistic": 0.011876116615532895,
+          "ks_p_value": 0.9832278199824147,
+          "level": "none",
+          "flagged": false
+        },
+        "quota_warning": {
+          "psi": 0.0,
+          "ks_statistic": 0.0020356384758629664,
+          "ks_p_value": 1.0,
+          "level": "none",
+          "flagged": false
+        }
+      },
+      "categorical": {
+        "file_type": {
+          "tvd": 0.012441878791893575,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "protocol": {
+          "tvd": 0.013598041829414029,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "source": {
+          "tvd": 0.021997437112993914,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "region": {
+          "tvd": 0.02617673778866199,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "tenant_id": {
+          "tvd": 0.07016929307960987,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        }
+      },
+      "flagged_features": []
+    },
+    "2026-06-08": {
+      "rows": 1529,
+      "numeric": {
+        "size_mb": {
+          "psi": 0.007322043731031607,
+          "ks_statistic": 0.032945438513974634,
+          "ks_p_value": 0.08184822919335899,
+          "level": "none",
+          "flagged": false
+        },
+        "hour_of_day": {
+          "psi": 0.008636389492267698,
+          "ks_statistic": 0.022859686812296554,
+          "ks_p_value": 0.4232446135253457,
+          "level": "none",
+          "flagged": false
+        },
+        "day_of_week": {
+          "psi": 0.001083762583269416,
+          "ks_statistic": 0.009016979819037374,
+          "ks_p_value": 0.9997133140855753,
+          "level": "none",
+          "flagged": false
+        },
+        "concurrent_jobs": {
+          "psi": 0.005722472143964121,
+          "ks_statistic": 0.01867626111670151,
+          "ks_p_value": 0.6804062761219577,
+          "level": "none",
+          "flagged": false
+        },
+        "queue_depth": {
+          "psi": 0.008410475205808468,
+          "ks_statistic": 0.014230711285023179,
+          "ks_p_value": 0.9244094276303476,
+          "level": "none",
+          "flagged": false
+        },
+        "dest_latency_ms": {
+          "psi": 0.006813705330208205,
+          "ks_statistic": 0.017071303881047828,
+          "ks_p_value": 0.781034819310807,
+          "level": "none",
+          "flagged": false
+        },
+        "chunk_size_mb": {
+          "psi": 0.0017759394841140382,
+          "ks_statistic": 0.009645043329735259,
+          "ks_p_value": 0.999051935826113,
+          "level": "none",
+          "flagged": false
+        },
+        "quota_warning": {
+          "psi": 0.0,
+          "ks_statistic": 0.006514597958428792,
+          "ks_p_value": 0.9999999560637522,
+          "level": "none",
+          "flagged": false
+        }
+      },
+      "categorical": {
+        "file_type": {
+          "tvd": 0.03221908582688366,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "protocol": {
+          "tvd": 0.019515534262145723,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "source": {
+          "tvd": 0.009573479841761101,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "region": {
+          "tvd": 0.022981024190917146,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "tenant_id": {
+          "tvd": 0.08934724089125506,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        }
+      },
+      "flagged_features": []
+    },
+    "2026-06-15": {
+      "rows": 1531,
+      "numeric": {
+        "size_mb": {
+          "psi": 0.006129874795493567,
+          "ks_statistic": 0.022411177900461987,
+          "ks_p_value": 0.447535534978621,
+          "level": "none",
+          "flagged": false
+        },
+        "hour_of_day": {
+          "psi": 0.009760511166753213,
+          "ks_statistic": 0.014573713451092318,
+          "ks_p_value": 0.9103690216423507,
+          "level": "none",
+          "flagged": false
+        },
+        "day_of_week": {
+          "psi": 0.0022541594647078386,
+          "ks_statistic": 0.008564380556883577,
+          "ks_p_value": 0.9998966003787587,
+          "level": "none",
+          "flagged": false
+        },
+        "concurrent_jobs": {
+          "psi": 0.004445109513367226,
+          "ks_statistic": 0.014256586184583475,
+          "ks_p_value": 0.9230529133679992,
+          "level": "none",
+          "flagged": false
+        },
+        "queue_depth": {
+          "psi": 0.0062733574966863815,
+          "ks_statistic": 0.02195682587324843,
+          "ks_p_value": 0.4738089495702932,
+          "level": "none",
+          "flagged": false
+        },
+        "dest_latency_ms": {
+          "psi": 0.0035624930497235694,
+          "ks_statistic": 0.019223113025497174,
+          "ks_p_value": 0.6443157281198708,
+          "level": "none",
+          "flagged": false
+        },
+        "chunk_size_mb": {
+          "psi": 0.0016460471247753826,
+          "ks_statistic": 0.013305577545276281,
+          "ks_p_value": 0.95474353412715,
+          "level": "none",
+          "flagged": false
+        },
+        "quota_warning": {
+          "psi": 0.0,
+          "ks_statistic": 0.011838193722278567,
+          "ks_p_value": 0.9850059401851685,
+          "level": "none",
+          "flagged": false
+        }
+      },
+      "categorical": {
+        "file_type": {
+          "tvd": 0.034047393743953214,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "protocol": {
+          "tvd": 0.016416064374615777,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "source": {
+          "tvd": 0.005133879379337139,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "region": {
+          "tvd": 0.018983622724648194,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "tenant_id": {
+          "tvd": 0.06429998373610644,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        }
+      },
+      "flagged_features": []
+    },
+    "2026-06-22": {
+      "rows": 1697,
+      "numeric": {
+        "size_mb": {
+          "psi": 0.007091739672762579,
+          "ks_statistic": 0.020811335034423895,
+          "ks_p_value": 0.4799251154826487,
+          "level": "none",
+          "flagged": false
+        },
+        "hour_of_day": {
+          "psi": 0.00820484943426322,
+          "ks_statistic": 0.0314190149537904,
+          "ks_p_value": 0.08073048926244974,
+          "level": "none",
+          "flagged": false
+        },
+        "day_of_week": {
+          "psi": 0.004811708193752951,
+          "ks_statistic": 0.015765844502827198,
+          "ks_p_value": 0.8108356285825702,
+          "level": "none",
+          "flagged": false
+        },
+        "concurrent_jobs": {
+          "psi": 0.005017393930586789,
+          "ks_statistic": 0.009260038723798214,
+          "ks_p_value": 0.9989102502537287,
+          "level": "none",
+          "flagged": false
+        },
+        "queue_depth": {
+          "psi": 0.00329984926775825,
+          "ks_statistic": 0.019325469231434522,
+          "ks_p_value": 0.5757723967588724,
+          "level": "none",
+          "flagged": false
+        },
+        "dest_latency_ms": {
+          "psi": 0.0073891044986161315,
+          "ks_statistic": 0.013572270836101463,
+          "ks_p_value": 0.9233139580117213,
+          "level": "none",
+          "flagged": false
+        },
+        "chunk_size_mb": {
+          "psi": 0.0007849423800125731,
+          "ks_statistic": 0.010887477993432315,
+          "ks_p_value": 0.9898502877811963,
+          "level": "none",
+          "flagged": false
+        },
+        "quota_warning": {
+          "psi": 0.0,
+          "ks_statistic": 0.012192682586670944,
+          "ks_p_value": 0.9676218463321217,
+          "level": "none",
+          "flagged": false
+        }
+      },
+      "categorical": {
+        "file_type": {
+          "tvd": 0.020102138788810446,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "protocol": {
+          "tvd": 0.016915903004208463,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "source": {
+          "tvd": 0.027909534519376403,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "region": {
+          "tvd": 0.030928327342803,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "tenant_id": {
+          "tvd": 0.07377701654526046,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        }
+      },
+      "flagged_features": []
+    },
+    "2026-06-29": {
+      "rows": 430,
+      "numeric": {
+        "size_mb": {
+          "psi": 0.013693147299611397,
+          "ks_statistic": 0.05123614472490845,
+          "ks_p_value": 0.20728979859247076,
+          "level": "none",
+          "flagged": false
+        },
+        "hour_of_day": {
+          "psi": 0.010885058240651889,
+          "ks_statistic": 0.023026871069633192,
+          "ks_p_value": 0.9740616414056995,
+          "level": "none",
+          "flagged": false
+        },
+        "day_of_week": {
+          "psi": 9.466135778949173,
+          "ks_statistic": 0.719818384099588,
+          "ks_p_value": 7.824671422768281e-224,
+          "level": "significant",
+          "flagged": true
+        },
+        "concurrent_jobs": {
+          "psi": 0.025539212075816935,
+          "ks_statistic": 0.055090342931825464,
+          "ks_p_value": 0.14600965448831116,
+          "level": "none",
+          "flagged": false
+        },
+        "queue_depth": {
+          "psi": 0.0366745456471104,
+          "ks_statistic": 0.07575205359808845,
+          "ks_p_value": 0.014425900637528957,
+          "level": "none",
+          "flagged": false
+        },
+        "dest_latency_ms": {
+          "psi": 0.021300842391590327,
+          "ks_statistic": 0.04829687892250001,
+          "ks_p_value": 0.2660412638254016,
+          "level": "none",
+          "flagged": false
+        },
+        "chunk_size_mb": {
+          "psi": 0.0030493650360846622,
+          "ks_statistic": 0.017397631273290193,
+          "ks_p_value": 0.9993042647318996,
+          "level": "none",
+          "flagged": false
+        },
+        "quota_warning": {
+          "psi": 0.0,
+          "ks_statistic": 0.004982969138862869,
+          "ks_p_value": 1.0,
+          "level": "none",
+          "flagged": false
+        }
+      },
+      "categorical": {
+        "file_type": {
+          "tvd": 0.01848675326963866,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "protocol": {
+          "tvd": 0.042343315028624845,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "source": {
+          "tvd": 0.03129762504973599,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "region": {
+          "tvd": 0.04611471898554666,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": false
+        },
+        "tenant_id": {
+          "tvd": 0.17600365301657067,
+          "unseen_categories": {},
+          "unseen_category_count": 0,
+          "unseen_rows": 0,
+          "flagged": true
+        }
+      },
+      "flagged_features": [
+        "day_of_week",
+        "tenant_id"
+      ]
+    }
+  }
+}

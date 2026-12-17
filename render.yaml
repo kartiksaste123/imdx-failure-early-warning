@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: imdx-failure-early-warning
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health

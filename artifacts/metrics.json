@@ -1,0 +1,739 @@
+{
+  "model_version": "1.0.0",
+  "random_seed": 42,
+  "alert_threshold": 0.09090909090909091,
+  "costs": {
+    "false_negative": 20.0,
+    "false_positive": 2.0,
+    "review": 4.0
+  },
+  "splits": {
+    "random": {
+      "train": {
+        "rows": 32000,
+        "tenants": 60,
+        "start": "2026-01-01T00:01:00+00:00",
+        "end": "2026-06-30T23:54:00+00:00"
+      },
+      "validation": {
+        "rows": 8000,
+        "tenants": 60,
+        "start": "2026-01-01T00:26:00+00:00",
+        "end": "2026-06-30T23:26:00+00:00"
+      },
+      "unseen_validation_tenants": [],
+      "failure_rate": 0.2045,
+      "models": {
+        "dummy": {
+          "roc_auc": 0.5,
+          "pr_auc_average_precision": 0.2045,
+          "brier": 0.1626797509765625,
+          "ece": 3.1250000013000045e-05,
+          "expected_cost_per_job": 1.591,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6364,
+          "reviews": 0
+        },
+        "logistic": {
+          "roc_auc": 0.6192465565013469,
+          "pr_auc_average_precision": 0.29880652129639884,
+          "brier": 0.15748932749156716,
+          "ece": 0.0048336004488196615,
+          "expected_cost_per_job": 1.5925,
+          "abstain_share": 0.0,
+          "false_negatives": 8,
+          "false_positives": 6290,
+          "reviews": 0
+        },
+        "lightgbm": {
+          "roc_auc": 0.6357954624038947,
+          "pr_auc_average_precision": 0.30644840643014837,
+          "brier": 0.15664141453308508,
+          "ece": 0.010109904902644623,
+          "expected_cost_per_job": 1.591,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6364,
+          "reviews": 0
+        },
+        "xgboost": {
+          "roc_auc": 0.6361161173256045,
+          "pr_auc_average_precision": 0.3073328473154724,
+          "brier": 0.15651302933098948,
+          "ece": 0.013027830259874463,
+          "expected_cost_per_job": 1.591,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6364,
+          "reviews": 0
+        }
+      },
+      "tuning": {
+        "lightgbm": {
+          "selected_params": {
+            "num_leaves": 7,
+            "min_child_samples": 80,
+            "n_estimators": 100
+          },
+          "trials": [
+            {
+              "params": {
+                "num_leaves": 7,
+                "min_child_samples": 80,
+                "n_estimators": 100
+              },
+              "inner_roc_auc": 0.6279442939119184
+            },
+            {
+              "params": {
+                "num_leaves": 15,
+                "min_child_samples": 100,
+                "n_estimators": 120
+              },
+              "inner_roc_auc": 0.6259053147160187
+            },
+            {
+              "params": {
+                "num_leaves": 23,
+                "min_child_samples": 100,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6245490214085313
+            }
+          ]
+        },
+        "xgboost": {
+          "selected_params": {
+            "max_depth": 3,
+            "min_child_weight": 25,
+            "n_estimators": 130
+          },
+          "trials": [
+            {
+              "params": {
+                "max_depth": 2,
+                "min_child_weight": 25,
+                "n_estimators": 110
+              },
+              "inner_roc_auc": 0.6272643840843778
+            },
+            {
+              "params": {
+                "max_depth": 3,
+                "min_child_weight": 25,
+                "n_estimators": 130
+              },
+              "inner_roc_auc": 0.6286333572374683
+            },
+            {
+              "params": {
+                "max_depth": 4,
+                "min_child_weight": 30,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6272143399600157
+            }
+          ]
+        }
+      },
+      "lightgbm_ood_policy": {
+        "expected_cost_per_job": 1.59175,
+        "abstain_share": 0.00025,
+        "false_negatives": 0,
+        "false_positives": 6363,
+        "reviews": 2
+      }
+    },
+    "time": {
+      "train": {
+        "rows": 33257,
+        "tenants": 60,
+        "start": "2026-01-01T00:01:00+00:00",
+        "end": "2026-05-31T23:43:00+00:00"
+      },
+      "validation": {
+        "rows": 6743,
+        "tenants": 60,
+        "start": "2026-06-01T00:00:00+00:00",
+        "end": "2026-06-30T23:54:00+00:00"
+      },
+      "unseen_validation_tenants": [],
+      "failure_rate": 0.19827969746403679,
+      "models": {
+        "dummy": {
+          "roc_auc": 0.5,
+          "pr_auc_average_precision": 0.19827969746403679,
+          "brier": 0.15902038279911987,
+          "ece": 0.007451426810538397,
+          "expected_cost_per_job": 1.6034406050719265,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 5406,
+          "reviews": 0
+        },
+        "logistic": {
+          "roc_auc": 0.612041635779077,
+          "pr_auc_average_precision": 0.2836276735035347,
+          "brier": 0.15474820852410384,
+          "ece": 0.006642991474897589,
+          "expected_cost_per_job": 1.6013643778733502,
+          "abstain_share": 0.0,
+          "false_negatives": 6,
+          "false_positives": 5339,
+          "reviews": 0
+        },
+        "lightgbm": {
+          "roc_auc": 0.6264368436300728,
+          "pr_auc_average_precision": 0.28693668345892903,
+          "brier": 0.1538066721459622,
+          "ece": 0.007915480780703385,
+          "expected_cost_per_job": 1.6007711701023284,
+          "abstain_share": 0.0,
+          "false_negatives": 2,
+          "false_positives": 5377,
+          "reviews": 0
+        },
+        "xgboost": {
+          "roc_auc": 0.6254267191416722,
+          "pr_auc_average_precision": 0.28874740207094585,
+          "brier": 0.15382275220396108,
+          "ece": 0.01105458084750773,
+          "expected_cost_per_job": 1.6034406050719265,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 5406,
+          "reviews": 0
+        }
+      },
+      "tuning": {
+        "lightgbm": {
+          "selected_params": {
+            "num_leaves": 15,
+            "min_child_samples": 100,
+            "n_estimators": 120
+          },
+          "trials": [
+            {
+              "params": {
+                "num_leaves": 7,
+                "min_child_samples": 80,
+                "n_estimators": 100
+              },
+              "inner_roc_auc": 0.6202105339764454
+            },
+            {
+              "params": {
+                "num_leaves": 15,
+                "min_child_samples": 100,
+                "n_estimators": 120
+              },
+              "inner_roc_auc": 0.6221832896744344
+            },
+            {
+              "params": {
+                "num_leaves": 23,
+                "min_child_samples": 100,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6182116499698567
+            }
+          ]
+        },
+        "xgboost": {
+          "selected_params": {
+            "max_depth": 3,
+            "min_child_weight": 25,
+            "n_estimators": 130
+          },
+          "trials": [
+            {
+              "params": {
+                "max_depth": 2,
+                "min_child_weight": 25,
+                "n_estimators": 110
+              },
+              "inner_roc_auc": 0.6173278701912798
+            },
+            {
+              "params": {
+                "max_depth": 3,
+                "min_child_weight": 25,
+                "n_estimators": 130
+              },
+              "inner_roc_auc": 0.6205867269013098
+            },
+            {
+              "params": {
+                "max_depth": 4,
+                "min_child_weight": 30,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6194693655157488
+            }
+          ]
+        }
+      },
+      "lightgbm_ood_policy": {
+        "expected_cost_per_job": 1.6028473973009048,
+        "abstain_share": 0.0007415097137772505,
+        "false_negatives": 2,
+        "false_positives": 5374,
+        "reviews": 5
+      }
+    },
+    "tenant_grouped": {
+      "train": {
+        "rows": 32090,
+        "tenants": 48,
+        "start": "2026-01-01T00:01:00+00:00",
+        "end": "2026-06-30T23:54:00+00:00"
+      },
+      "validation": {
+        "rows": 7910,
+        "tenants": 12,
+        "start": "2026-01-01T00:06:00+00:00",
+        "end": "2026-06-30T22:49:00+00:00"
+      },
+      "unseen_validation_tenants": [
+        "tenant_001",
+        "tenant_006",
+        "tenant_013",
+        "tenant_014",
+        "tenant_034",
+        "tenant_037",
+        "tenant_046",
+        "tenant_047",
+        "tenant_049",
+        "tenant_051",
+        "tenant_055",
+        "tenant_058"
+      ],
+      "failure_rate": 0.2120101137800253,
+      "models": {
+        "dummy": {
+          "roc_auc": 0.5,
+          "pr_auc_average_precision": 0.2120101137800253,
+          "brier": 0.16715004403828634,
+          "ece": 0.009392475886615487,
+          "expected_cost_per_job": 1.5759797724399494,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6233,
+          "reviews": 0
+        },
+        "logistic": {
+          "roc_auc": 0.6013603513183766,
+          "pr_auc_average_precision": 0.2884904124096334,
+          "brier": 0.1634644146792277,
+          "ece": 0.013554023388494867,
+          "expected_cost_per_job": 1.5721871049304679,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6218,
+          "reviews": 0
+        },
+        "lightgbm": {
+          "roc_auc": 0.6205862653633148,
+          "pr_auc_average_precision": 0.2994441779358172,
+          "brier": 0.16193812499620433,
+          "ece": 0.012459213690882171,
+          "expected_cost_per_job": 1.5759797724399494,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6233,
+          "reviews": 0
+        },
+        "xgboost": {
+          "roc_auc": 0.6223393462059377,
+          "pr_auc_average_precision": 0.2999568993996774,
+          "brier": 0.16202131113826015,
+          "ece": 0.013887244502527528,
+          "expected_cost_per_job": 1.5759797724399494,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 6233,
+          "reviews": 0
+        }
+      },
+      "tuning": {
+        "lightgbm": {
+          "selected_params": {
+            "num_leaves": 15,
+            "min_child_samples": 100,
+            "n_estimators": 120
+          },
+          "trials": [
+            {
+              "params": {
+                "num_leaves": 7,
+                "min_child_samples": 80,
+                "n_estimators": 100
+              },
+              "inner_roc_auc": 0.6321787471752055
+            },
+            {
+              "params": {
+                "num_leaves": 15,
+                "min_child_samples": 100,
+                "n_estimators": 120
+              },
+              "inner_roc_auc": 0.6331031120800299
+            },
+            {
+              "params": {
+                "num_leaves": 23,
+                "min_child_samples": 100,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6291934189566148
+            }
+          ]
+        },
+        "xgboost": {
+          "selected_params": {
+            "max_depth": 4,
+            "min_child_weight": 30,
+            "n_estimators": 150
+          },
+          "trials": [
+            {
+              "params": {
+                "max_depth": 2,
+                "min_child_weight": 25,
+                "n_estimators": 110
+              },
+              "inner_roc_auc": 0.6324383431009604
+            },
+            {
+              "params": {
+                "max_depth": 3,
+                "min_child_weight": 25,
+                "n_estimators": 130
+              },
+              "inner_roc_auc": 0.632902195701925
+            },
+            {
+              "params": {
+                "max_depth": 4,
+                "min_child_weight": 30,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6338769641944081
+            }
+          ]
+        }
+      },
+      "lightgbm_ood_policy": {
+        "expected_cost_per_job": 4.0,
+        "abstain_share": 1.0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "reviews": 7910
+      }
+    },
+    "time_and_unseen_tenant": {
+      "train": {
+        "rows": 26679,
+        "tenants": 48,
+        "start": "2026-01-01T00:01:00+00:00",
+        "end": "2026-05-31T23:43:00+00:00"
+      },
+      "validation": {
+        "rows": 1332,
+        "tenants": 12,
+        "start": "2026-06-01T00:02:00+00:00",
+        "end": "2026-06-30T22:49:00+00:00"
+      },
+      "unseen_validation_tenants": [
+        "tenant_001",
+        "tenant_006",
+        "tenant_013",
+        "tenant_014",
+        "tenant_034",
+        "tenant_037",
+        "tenant_046",
+        "tenant_047",
+        "tenant_049",
+        "tenant_051",
+        "tenant_055",
+        "tenant_058"
+      ],
+      "failure_rate": 0.20945945945945946,
+      "models": {
+        "dummy": {
+          "roc_auc": 0.5,
+          "pr_auc_average_precision": 0.20945945945945946,
+          "brier": 0.1656153957371246,
+          "ece": 0.005403835185688793,
+          "expected_cost_per_job": 1.5810810810810811,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 1053,
+          "reviews": 0
+        },
+        "logistic": {
+          "roc_auc": 0.6238295091341687,
+          "pr_auc_average_precision": 0.3144139556130883,
+          "brier": 0.15993261699808187,
+          "ece": 0.019145541646418157,
+          "expected_cost_per_job": 1.5735735735735736,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 1048,
+          "reviews": 0
+        },
+        "lightgbm": {
+          "roc_auc": 0.636941049127429,
+          "pr_auc_average_precision": 0.31345293740383234,
+          "brier": 0.15938344657477033,
+          "ece": 0.009230925695830597,
+          "expected_cost_per_job": 1.5810810810810811,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 1053,
+          "reviews": 0
+        },
+        "xgboost": {
+          "roc_auc": 0.6380558023329828,
+          "pr_auc_average_precision": 0.32027632181595045,
+          "brier": 0.15939726332151552,
+          "ece": 0.018920889420731283,
+          "expected_cost_per_job": 1.5810810810810811,
+          "abstain_share": 0.0,
+          "false_negatives": 0,
+          "false_positives": 1053,
+          "reviews": 0
+        }
+      },
+      "tuning": {
+        "lightgbm": {
+          "selected_params": {
+            "num_leaves": 7,
+            "min_child_samples": 80,
+            "n_estimators": 100
+          },
+          "trials": [
+            {
+              "params": {
+                "num_leaves": 7,
+                "min_child_samples": 80,
+                "n_estimators": 100
+              },
+              "inner_roc_auc": 0.6554655166068327
+            },
+            {
+              "params": {
+                "num_leaves": 15,
+                "min_child_samples": 100,
+                "n_estimators": 120
+              },
+              "inner_roc_auc": 0.6500637373152705
+            },
+            {
+              "params": {
+                "num_leaves": 23,
+                "min_child_samples": 100,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6418698955778683
+            }
+          ]
+        },
+        "xgboost": {
+          "selected_params": {
+            "max_depth": 2,
+            "min_child_weight": 25,
+            "n_estimators": 110
+          },
+          "trials": [
+            {
+              "params": {
+                "max_depth": 2,
+                "min_child_weight": 25,
+                "n_estimators": 110
+              },
+              "inner_roc_auc": 0.6527169494417547
+            },
+            {
+              "params": {
+                "max_depth": 3,
+                "min_child_weight": 25,
+                "n_estimators": 130
+              },
+              "inner_roc_auc": 0.6517115392979862
+            },
+            {
+              "params": {
+                "max_depth": 4,
+                "min_child_weight": 30,
+                "n_estimators": 150
+              },
+              "inner_roc_auc": 0.6527102578600992
+            }
+          ]
+        }
+      },
+      "lightgbm_ood_policy": {
+        "expected_cost_per_job": 4.0,
+        "abstain_share": 1.0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "reviews": 1332
+      }
+    }
+  },
+  "leakage_experiment": {
+    "clean_features": {
+      "roc_auc": 0.6264368436300728,
+      "pr_auc_average_precision": 0.28693668345892903,
+      "brier": 0.1538066721459622,
+      "ece": 0.007915480780703385,
+      "expected_cost_per_job": 1.6007711701023284,
+      "abstain_share": 0.0,
+      "false_negatives": 2,
+      "false_positives": 5377,
+      "reviews": 0
+    },
+    "with_leaky_features": {
+      "roc_auc": 1.0,
+      "pr_auc_average_precision": 1.0,
+      "brier": 9.143126550272589e-07,
+      "ece": 0.0007812118019886826,
+      "expected_cost_per_job": 0.0,
+      "abstain_share": 0.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "reviews": 0
+    },
+    "leaky_columns": [
+      "actual_duration_s",
+      "retry_count",
+      "partial_bytes_transferred",
+      "error_code"
+    ]
+  },
+  "calibration": {
+    "booster_fit": {
+      "train": {
+        "rows": 30242,
+        "tenants": 60,
+        "start": "2026-01-01T00:01:00+00:00",
+        "end": "2026-05-17T23:51:00+00:00"
+      },
+      "validation": {
+        "rows": 6743,
+        "tenants": 60,
+        "start": "2026-06-01T00:00:00+00:00",
+        "end": "2026-06-30T23:54:00+00:00"
+      },
+      "unseen_validation_tenants": []
+    },
+    "selection_fit": {
+      "train": {
+        "rows": 1495,
+        "tenants": 60,
+        "start": "2026-05-18T00:00:00+00:00",
+        "end": "2026-05-24T23:56:00+00:00"
+      },
+      "validation": {
+        "rows": 1520,
+        "tenants": 60,
+        "start": "2026-05-25T00:14:00+00:00",
+        "end": "2026-05-31T23:43:00+00:00"
+      },
+      "unseen_validation_tenants": []
+    },
+    "calibrator_refit_rows": 3015,
+    "selection_metrics": {
+      "uncalibrated": {
+        "brier": 0.15682254883264418,
+        "ece": 0.017734411525851094
+      },
+      "sigmoid": {
+        "brier": 0.157640579484461,
+        "ece": 0.024994550484951566
+      },
+      "isotonic": {
+        "brier": 0.15756826486644462,
+        "ece": 0.02916547401949375
+      }
+    },
+    "selected_method": "uncalibrated",
+    "june_metrics": {
+      "uncalibrated": {
+        "roc_auc": 0.6262259917302887,
+        "pr_auc_average_precision": 0.2881043157077953,
+        "brier": 0.15383091207818067,
+        "ece": 0.008019199624334469,
+        "expected_cost_per_job": 1.6034406050719265,
+        "abstain_share": 0.0,
+        "false_negatives": 0,
+        "false_positives": 5406,
+        "reviews": 0
+      },
+      "sigmoid": {
+        "roc_auc": 0.6262259917302887,
+        "pr_auc_average_precision": 0.2881043157077953,
+        "brier": 0.1539566011053409,
+        "ece": 0.015220345227704563,
+        "expected_cost_per_job": 1.6034406050719265,
+        "abstain_share": 0.0,
+        "false_negatives": 0,
+        "false_positives": 5406,
+        "reviews": 0
+      },
+      "isotonic": {
+        "roc_auc": 0.6228038681638811,
+        "pr_auc_average_precision": 0.2705012088658483,
+        "brier": 0.15444640442853672,
+        "ece": 0.02124659469339124,
+        "expected_cost_per_job": 1.6366602402491472,
+        "abstain_share": 0.0,
+        "false_negatives": 100,
+        "false_positives": 4518,
+        "reviews": 0
+      }
+    },
+    "june_ood_policy": {
+      "expected_cost_per_job": 1.6055168322705027,
+      "abstain_share": 0.0007415097137772505,
+      "false_negatives": 0,
+      "false_positives": 5403,
+      "reviews": 5
+    },
+    "tuning": {
+      "selected_params": {
+        "num_leaves": 7,
+        "min_child_samples": 80,
+        "n_estimators": 100
+      },
+      "trials": [
+        {
+          "params": {
+            "num_leaves": 7,
+            "min_child_samples": 80,
+            "n_estimators": 100
+          },
+          "inner_roc_auc": 0.6216592275680701
+        },
+        {
+          "params": {
+            "num_leaves": 15,
+            "min_child_samples": 100,
+            "n_estimators": 120
+          },
+          "inner_roc_auc": 0.6181351979449692
+        },
+        {
+          "params": {
+            "num_leaves": 23,
+            "min_child_samples": 100,
+            "n_estimators": 150
+          },
+          "inner_roc_auc": 0.6120430598931171
+        }
+      ]
+    }
+  }
+}
