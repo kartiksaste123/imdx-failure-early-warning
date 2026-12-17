@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMDX Failure Early Warning</title>
+  <style>
+    body { margin: 0; background: #f0f4f8; color: #172b42; font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(48rem, calc(100% - 2rem)); margin: 3rem auto; }
+    header { margin-bottom: 1.75rem; }
+    h1 { margin: .35rem 0; line-height: 1.15; }
+    .version { font-size: .85rem; font-weight: 650; color: #345470; }
+    nav a { color: #1646aa; margin-right: 1.2rem; }
+    section { padding: clamp(1rem, 4vw, 1.6rem); background: #fff; border: 1px solid #cfdae6; border-radius: 1rem; }
+    h2 { margin: 0 0 .25rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    textarea, pre { box-sizing: border-box; width: 100%; border: 1px solid #a7b9cb; border-radius: .5rem; padding: .85rem; font: .9rem/1.5 ui-monospace, monospace; }
+    textarea { resize: vertical; background: #f8fafc; color: inherit; }
+    button { margin-top: .7rem; padding: .65rem 1.1rem; font: inherit; font-weight: 650; color: #fff; background: #184ba8; border: 0; border-radius: .5rem; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f8fafc; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="version">Model {{MODEL_VERSION}}</span>
+      <h1>IMDX Failure Early Warning</h1>
+      <p>Estimate whether a file transfer will fail using only information available when the job starts.</p>
+      <nav aria-label="Service links"><a href="/docs">API documentation</a><a href="/health">Service health</a></nav>
+    </header>
+    <section aria-labelledby="demo">
+      <h2 id="demo">Try a prediction</h2>
+      <p>Run the sample job as-is, or edit its values. Try changing the tenant ID to see how the service handles an unfamiliar job.</p>
+      <form id="predict-form">
+        <label for="job">Job payload (JSON)</label>
+        <textarea id="job" name="job" rows="16" spellcheck="false" required>{
+  "tenant_id": "tenant_041",
+  "file_type": "parquet",
+  "size_mb": 3.29,
+  "protocol": "sftp",
+  "source": "upload",
+  "region": "eu-west-1",
+  "job_start_ts": "2026-07-07T23:57:00Z",
+  "hour_of_day": 23,
+  "day_of_week": 1,
+  "concurrent_jobs": 17,
+  "queue_depth": 22,
+  "dest_latency_ms": 66,
+  "chunk_size_mb": 4,
+  "quota_warning": 0
+}</textarea>
+        <button type="submit">Predict failure risk</button>
+      </form>
+      <noscript>Enable JavaScript to try the form, or use the API directly.</noscript>
+      <p id="status" role="status"></p>
+      <pre id="result" hidden aria-label="API response"></pre>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector("#predict-form");
+    const button = form.querySelector("button");
+    const status = document.querySelector("#status");
+    const result = document.querySelector("#result");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      result.hidden = true;
+      let job;
+      try {
+        job = JSON.parse(form.elements.job.value);
+      } catch {
+        status.textContent = "Enter valid JSON before submitting.";
+        return;
+      }
+      button.disabled = true;
+      status.textContent = "Requesting a prediction…";
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(job),
+        });
+        const data = await response.json();
+        status.textContent = response.ok
+          ? `Decision: ${data.decision} · Estimated failure risk: ${(100 * data.p_fail).toFixed(1)}%`
+          : `Prediction rejected (HTTP ${response.status}).`;
+        result.textContent = JSON.stringify(data, null, 2);
+        result.hidden = false;
+      } catch {
+        status.textContent = "Unable to read the prediction response. Try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

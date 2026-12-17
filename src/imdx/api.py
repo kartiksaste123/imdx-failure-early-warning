@@ -8,7 +8,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from .config import BUNDLE_PATH, CATEGORY_COLS, MODEL_VERSION
@@ -18,6 +18,7 @@ NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)
 NonNegativeInt = Annotated[int, Field(ge=0)]
 Decision = Literal["alert", "ok", "review"]
 DECISIONS: dict[int, Decision] = {-1: "review", 0: "ok", 1: "alert"}
+LANDING_HTML = Path(__file__).with_name("landing.html").read_text(encoding="utf-8")
 
 
 class Job(BaseModel):
@@ -117,6 +118,11 @@ def score_jobs(jobs: list[Job], bundle) -> list[Prediction]:
             model_version=bundle["model_version"],
         ))
     return predictions
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def landing():
+    return LANDING_HTML.replace("{{MODEL_VERSION}}", MODEL_VERSION)
 
 
 @app.get("/health")

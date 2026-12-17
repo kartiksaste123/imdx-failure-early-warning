@@ -20,6 +20,17 @@ def jobs():
     return pd.read_csv("data/train.csv", usecols=KNOWN_AT_START_COLS, nrows=1000).to_dict("records")
 
 
+def test_landing_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert "IMDX Failure Early Warning" in response.text
+    assert f"Model {MODEL_VERSION}" in response.text
+    assert 'href="/docs"' in response.text
+    assert 'href="/health"' in response.text
+    assert 'id="predict-form"' in response.text
+
+
 def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
